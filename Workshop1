@@ -31,7 +31,8 @@ var cities = ['San Francisco', 'Los Angeles', 'New York', 'Atlanta'];
 print (cities);  // In the console, a list variable with a dropdown will appear that can be opened to see all of the values stored in it.
 
 // Objects can store values as their names instead of just their position like lists do, making it easier to track
-var cityData = {   // Using camel case for variable names helps to show clearly what is a variable at what is not at a glance.
+// Using camel case for variable names helps to show clearly what is a variable at what is not at a glance.
+var cityData = {  
     'city': 'San Francisco',
     'coordinates': [-122.4194, 37.7749],
     'population': 873965
