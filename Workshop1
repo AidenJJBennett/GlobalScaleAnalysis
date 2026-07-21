@@ -28,7 +28,7 @@ print('The value of the population variable is:', population); // Variables can 
 
 // Lists store multiple values in a single variable, same as in R.
 var cities = ['San Francisco', 'Los Angeles', 'New York', 'Atlanta'];
-print (cities);  // In the console, a list variable with a dropdown will appear that can be opened to see all of the values stored in it.
+print(cities);  // In the console, a list variable with a dropdown will appear that can be opened to see all of the values stored in it.
 
 // Objects can store values as their names instead of just their position like lists do, making it easier to track
 // Using camel case for variable names helps to show clearly what is a variable at what is not at a glance.
@@ -37,7 +37,7 @@ var cityData = {
     'coordinates': [-122.4194, 37.7749],
     'population': 873965
 }; // The {} brackets creates the dictionary that stores the variable names, and only after the ; is placed at the end will the object be considered complete.
-
+print(cityData)
 
 
 
