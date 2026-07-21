@@ -1,0 +1,12 @@
+// Start of Workshop 1
+
+// Introduction - This is the start of the last module of MB5370, Data Analyses at a Global Scale. We will be employing Google Earth Engine's Code Editor, which utilizes JavaScript.
+// This module focusses on analyzing very large data sets using cloud-based geospatial programs like this one. Most of this work is to gain an understanding of remote sensing and get us used to using new coding languages, as the majority of the work we have been doing so far has been in R.
+// If you have a fundamental understanding of JavaScript it will make working with this program much easier, but is shares a lot of similarities with other coding languages.
+
+
+// We use double backslashes to write comments, while any code you want read is written directly into the script, and when run will appear in the console. You can use the button at the top of the script to run the code, or use Ctrl + Enter.
+print('Hello, World!')
+// Google Earth Engine will always run the entire script at once, so diagnosing issues with the code is much harder. To make sure the code keeps running, it requires that you are constantly rerunning the code so catch issues early before they get buried.
+
+// Scripts are saved directly into repositories, under the scripts tab
