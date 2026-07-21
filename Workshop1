@@ -11,3 +11,14 @@ print('Hello, World!')
 
 // Scripts are saved directly into repositories, under the scripts tab. It uses a version of Git, and you can choose the name of the repository before adding the files.
 
+// Getting started with JavaScript
+// JavaScript uses variables similar to R, with strings, numbers, lists, objects. To use a variable to store a value, place var before the name or value you want to save.
+var the_answer = 42; // number
+// Now the value of the_answer has been set as 42.
+
+// When adding a text string, ' or " can be used interchangably, as long as they match at the start and end of the string.
+var city = 'San Fransisco'; // Any text values automatically get saved as a string
+print (city);
+
+var population = 873965; // Variables containing only numbers automatically get saved as numbers
+print(population);
