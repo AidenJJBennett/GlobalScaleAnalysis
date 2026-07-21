@@ -22,3 +22,12 @@ print (city);
 
 var population = 873965; // Variables containing only numbers automatically get saved as numbers
 print(population);
+
+// It is important to constantly print your inputs, to ensure everything is saved correctly as it is not visible outside of the console.
+print('The value of the population variable is:', population); // Variables can be added into comment strings and printed. 
+
+// Lists store multiple values in a single variable, same as in R.
+var cities = ['San Francisco', 'Los Angeles', 'New York', 'Atlanta'];
+print (cities);  // In the console, a list variable with a dropdown will appear that can be opened to see all of the values stored in it.
+
+
