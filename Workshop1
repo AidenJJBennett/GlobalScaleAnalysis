@@ -37,7 +37,9 @@ var cityData = {
     'coordinates': [-122.4194, 37.7749],
     'population': 873965
 }; // The {} brackets creates the dictionary that stores the variable names, and only after the ; is placed at the end will the object be considered complete.
-print(cityData)
+print(cityData) // It will still show an object in the console, but the list has each variables name and value listed together.
+
+
 
 
 
