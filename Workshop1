@@ -9,4 +9,5 @@
 print('Hello, World!')
 // Google Earth Engine will always run the entire script at once, so diagnosing issues with the code is much harder. To make sure the code keeps running, it requires that you are constantly rerunning the code so catch issues early before they get buried.
 
-// Scripts are saved directly into repositories, under the scripts tab
+// Scripts are saved directly into repositories, under the scripts tab. It uses a version of Git, and you can choose the name of the repository before adding the files.
+
