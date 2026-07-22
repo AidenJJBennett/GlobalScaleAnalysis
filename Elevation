@@ -21,9 +21,9 @@ Map.setCenter(174.0638, -39.298, 11);
 var dataset = ee.Image("CGIAR/SRTM90_V4");
 print (dataset); // Look at the data properties
 
-Map.addLayer(dataset) // To add the data set to the map window below.
+// Map.addLayer(dataset) // To add the data set to the map window below.
 // Now that it is in we can customize how the layer looks.
-Map.addLayer(dataset, {min: 0, max: 2500}, 'custom visualization');
+// Map.addLayer(dataset, {min: 0, max: 2500}, 'custom visualization');
 // This looks better, and shows elevation more clearly.
 // There is a layers tab in the map window that can turn certain layers on or off when needed.
 
@@ -54,3 +54,17 @@ var protected_areas = ee.FeatureCollection("WCMC/WDPA/current/polygons");
 Map.addLayer(protected_areas, {color: 'darkgreen'}, 'Protected Areas');
 
 // Now we have the protected areas overlayed on top of the protected areas layer.
+
+// Start of the second workshop material
+// Use the .size() function to find the number of rows in a feature class.
+print('No. of protected areas:', protected_areas.size()); // 307004 protected areas globally
+
+// To view just national parks, we want to filter and select features from category II. 
+// Find the IUCN_CAT property of each feature
+print (protected_area.first())
+// Filter only for level II protected areas
+var iucn_pa = protected_areas.filter(ee.Filter.eq('IUCN_CAT', 'II'));
+Map.addLayer(iucn_pa, {color: 'yellow'}, 'National Parks');
+
+
+
