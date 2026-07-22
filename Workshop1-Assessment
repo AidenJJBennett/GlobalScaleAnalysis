@@ -12,4 +12,4 @@ snazzy.addStyle("https://snazzymaps.com/style/48750/blank-map", "Blank"); // Ano
 Map.setCenter(174.0638, -39.298, 11);
 
 // Now we will search for a dataset in the data catalogue, specifically global elevations.
-// Use the search bar at the top and input SRTMd 
+// Use the search bar at the top and input SRTM 
