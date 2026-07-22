@@ -4,4 +4,9 @@
 // We will be using data already within the program to practice mapping a target area.
 
 // Configure the map
-Map.setOptions('SATELLITE') // Sets map visual to satellite images
+Map.setOptions('SATELLITE') // Sets map visual to satellite images.
+var snazzy = require("users/aazuspan/snazzy:styles");
+snazzy.addStyle("https://snazzymaps.com/style/48750/blank-map", "Blank");
+
+
+
