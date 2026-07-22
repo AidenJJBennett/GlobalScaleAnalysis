@@ -112,10 +112,16 @@ Map.addLayer(elevGt1500) // Binary white == true
 // Masking functions, .selfMask(), will mask all values of 0, so that operations will not be applied to them. 
 var elevGt1500 = dataset.gt(1500).selfMask();
 Map.addLayer(elevGt1500.selfMask(), {palette:'fuchsia'}, 'gt 1500m', true, 0.7);
-// Add labels and visual changes to the new layer
+// Add labels and visual changes to the new layer, all areas >1500m are now pink.
 
-
-
+// More complex functions can be done, below using them to view the grade of the terrain
+var terrain = ee.Terrain.product(dataset);
+print ('terrain', terrain );
+// Make images of the desired bands
+var slope = terrain.select(['slope']);
+var hillshade = terrain.select(['hillshade']);
+Map.addLayer (hillshade);
+Map.addLayer (slope, {palette: ['white', 'darkred', 'black'], min:0, max:45}, 'slope');
 
 
 
