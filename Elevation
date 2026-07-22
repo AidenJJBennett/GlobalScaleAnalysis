@@ -29,7 +29,7 @@ print (dataset); // Look at the data properties
 // There is a layers tab in the map window that can turn certain layers on or off when needed.
 
 // It is important to make sure the visuals are clear, we can add colour to help add more information.
-Map.addLayer(image, {min: 0, max: 2500, palette: ['blue', 'green', 'red']},'custom palette');
+// Map.addLayer(image, {min: 0, max: 2500, palette: ['blue', 'green', 'red']},'custom palette');
 // When a layer is added it gets placed on top of all of the previous, so make sure the most important one is last or that the others are disabled.
 
 // We can add the parameters as their own objects to be added to any called map layer.
@@ -39,7 +39,7 @@ var elevationVis = {
   max: 2500,
   palette: ['0000ff', '00ffff', 'ffff00', 'ff0000', 'ffffff']
 };
-Map.addLayer(dataset, elevationVis, 'Elevation');
+// Map.addLayer(dataset, elevationVis, 'Elevation');
 // Colours are now much brighter
 
 // Open the inspector tab and click on a point on the map, it will return elevation data for all of the layers.
@@ -52,7 +52,7 @@ Map.addLayer(dataset, elevationVis, 'Elevation');
 var protected_areas = ee.FeatureCollection("WCMC/WDPA/current/polygons");
 // One area is a feature, but all of the together is a FeatureCollection.
 // Add colour and a label to the layer for help navigating to it later.
-Map.addLayer(protected_areas, {color: 'darkgreen'}, 'Protected Areas');
+// Map.addLayer(protected_areas, {color: 'darkgreen'}, 'Protected Areas');
 
 // Now we have the protected areas overlayed on top of the protected areas layer.
 
@@ -65,28 +65,28 @@ print('No. of protected areas:', protected_areas.size()); // 307004 protected ar
 print (protected_areas.first())
 // Filter only for level II protected areas.
 var iucn_pa = protected_areas.filter(ee.Filter.eq('IUCN_CAT', 'II'));
-Map.addLayer(iucn_pa, {color: 'yellow'}, 'National Parks');
+// Map.addLayer(iucn_pa, {color: 'yellow'}, 'National Parks');
 // All national parks are now highlighted yellow on the map, while all other protected areas remain green.
 
 // Identify all national parks between 1980 and now
 var iucn_pre1980 = protected_areas.filter(ee.Filter.lte('STATUS_YR', 1980));
-Map.addLayer(iucn_pa, {color: 'white'}, 'PAs in 1980')
+// Map.addLayer(iucn_pa, {color: 'white'}, 'PAs in 1980')
 
 // To do country specific, use the search bar to find a data set
 var countries = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017");
 print(countries) // Look at the variable names/values
-Map.addLayer(countries) // Add to map
+// Map.addLayer(countries) // Add to map
 
 // We only want New Zealand, so will filter the data set
 var nz = countries.filter(ee.Filter.equals('country_na', 'New Zealand'));
 print (nz);
-Map.addLayer(nz); // Add to map
+// Map.addLayer(nz); // Add to map
 
 // Now that NZ is in its own feature collection, time to set a spatial filter.
 // This is done with the ee.Filter.bounds() function, similar to the filter by location in GIS
 var nz_pas = protected_areas.filter(ee.Filter.bounds(nz));
 print ('Number of PAs in NZ:', nz_pas.size());
-Map.addLayer(nz_pas, {color:'yellow'}, 'NZ PAs only');
+//Map.addLayer(nz_pas, {color:'yellow'}, 'NZ PAs only');
 
 // While doing the work in steps is easier when learning, there are ways to do it all at once in a chain.
 var nz_national_parks = protected_areas
@@ -94,3 +94,16 @@ var nz_national_parks = protected_areas
     .filter(ee.Filter.bounds(nz)) // filter to NZ
 
 print ('Number of National Parks in NZ:', nz_national_parks.size())
+
+// Now that the layers are in place, we can move on to doing computations in Earth Engine directly on the images.
+// Turn off all of the Map.addLayer functions by turning them into comments
+// Time to add new elevation layers.
+Map.addLayer(dataset, elevationVis, 'Elevation', true, 0.6);
+print(dataset);
+
+// (.add()) adds a constant to the entire data set
+var srtm_fixed = dataset.add(100)
+Map.addLayer(srtm_fixed, elevationVis, 'fixed srtm');
+
+
+
