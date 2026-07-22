@@ -199,7 +199,7 @@ var july_climate = ee.Image("WORLDCLIM/V1/MONTHLY/07")
 
 // Select average temperature bands
 var jan_climate_avg = jan_climate.select('tavg')
-var july_climate_avg = july_climate.select('tavg').mean(0.1)
+var july_climate_avg = july_climate.select('tavg').multiply(0.1)
 
 // Set vis parameters
 var meanTemperatureVis = {
