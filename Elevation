@@ -155,7 +155,7 @@ var elevOutput_Max = dataset.reduceRegion({
   geometry: taranaki,
   scale:90 
 })
-print ('elevOutput_Max', elevOutput_Max) // Maximum is 
+print ('elevOutput_Max', elevOutput_Max) // Maximum is 2484m
 
 // Minimum elevation, using ee.Reducer.min()
 var elevOutput_Min = dataset.reduceRegion({
@@ -163,9 +163,15 @@ var elevOutput_Min = dataset.reduceRegion({
   geometry: taranaki,
   scale:90 // pixel size in metres - get this from the metadata (ie. search for it)
 })
-print ('elevOutput_Min', elevOutput_Min) // Minumum is 
+print ('elevOutput_Min', elevOutput_Min) // Minumum is 108m
 
-
+// Other reducers can do the same thing, just more effeciently
+var elevOutput_MinMax = dataset.reduceRegion({
+  reducer: ee.Reducer.minMax(),
+  geometry: taranaki,
+  scale:90
+})
+print ('elevOutput_MinMax', elevOutput_MinMax)
 
 
 
