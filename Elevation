@@ -135,9 +135,18 @@ var slopeOutput = slope.reduceRegion({
   geometry: taranaki,
   scale:90
 })
-print ('slopeOutput', slopeOutput)
+print ('slopeOutput', slopeOutput) // 10.0362
 
+// Can also clip the SRTM layer first, to make the file smaller, so will try here to see if the results change.
+var taranakiSlope = slope.clip(taranaki)
+Map.addLayer (taranakiSlope, {palette: ['white', 'darkred', 'black'], min:0, max:45}, 'taranaki slope')
 
+var slopeOutput2 = taranakiSlope.reduceRegion({
+  reducer: ee.Reducer.mean(),
+  geometry: taranaki,
+  scale:90
+})
+print ('slopeOutput2', slopeOutput2) // 
 
 
 
