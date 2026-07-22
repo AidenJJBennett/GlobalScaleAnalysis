@@ -1,3 +1,6 @@
+/**** Start of imports. If edited, may not auto-convert in the playground. ****/
+var image = ee.Image("CGIAR/SRTM90_V4");
+/***** End of imports. If edited, may not auto-convert in the playground. *****/
 // Workshop 1 - Data Visualization
 
 // Introduction - This is the assessment work and will use the material covered in the first part of this workshop.
@@ -12,4 +15,10 @@ snazzy.addStyle("https://snazzymaps.com/style/48750/blank-map", "Blank"); // Ano
 Map.setCenter(174.0638, -39.298, 11);
 
 // Now we will search for a dataset in the data catalogue, specifically global elevations.
-// Use the search bar at the top and input SRTM 
+// Use the search bar at the top and input SRTM. Take the first result and import it.
+
+// Enter the following to import the SRTM data
+var dataset = ee.Image("CGIAR/SRTM90_V4");
+print (dataset); // Look at the data properties
+
+Map.addLayer(dataset) // To add the data set to the map window below
