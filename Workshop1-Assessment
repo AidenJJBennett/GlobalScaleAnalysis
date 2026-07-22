@@ -53,3 +53,4 @@ var protected_areas = ee.FeatureCollection("WCMC/WDPA/current/polygons");
 // Add colour and a label to the layer for help navigating to it later.
 Map.addLayer(protected_areas, {color: 'darkgreen'}, 'Protected Areas');
 
+// Now we have the protected areas overlayed on top of the protected areas layer.
