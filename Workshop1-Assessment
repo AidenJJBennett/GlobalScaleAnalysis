@@ -21,4 +21,35 @@ Map.setCenter(174.0638, -39.298, 11);
 var dataset = ee.Image("CGIAR/SRTM90_V4");
 print (dataset); // Look at the data properties
 
-Map.addLayer(dataset) // To add the data set to the map window below
+Map.addLayer(dataset) // To add the data set to the map window below.
+// Now that it is in we can customize how the layer looks.
+Map.addLayer(dataset, {min: 0, max: 2500}, 'custom visualization');
+// This looks better, and shows elevation more clearly.
+// There is a layers tab in the map window that can turn certain layers on or off when needed.
+
+// It is important to make sure the visuals are clear, we can add colour to help add more information.
+Map.addLayer(image, {min: 0, max: 2500, palette: ['blue', 'green', 'red']},'custom palette');
+// When a layer is added it gets placed on top of all of the previous, so make sure the most important one is last or that the others are disabled.
+
+// We can add the parameters as their own objects to be added to any called map layer.
+// Use Hex Colour codes to get a much larger range of options.
+var elevationVis = {
+  min: 0,
+  max: 2500,
+  palette: ['0000ff', '00ffff', 'ffff00', 'ff0000', 'ffffff']
+};
+Map.addLayer(dataset, elevationVis, 'Elevation');
+// Colours are now much brighter
+
+// Open the inspector tab and click on a point on the map, it will return elevation data for all of the layers.
+// Mt. Taranaki is listed as ~2484m
+// The layers tab can also be used to change opacity, or set in the Map.addLayer using an argument with a value from 0 to 1 (...true, 0.6).
+
+// Values will only be shown for areas covered on the map, eg. the ocean returns a masked value for the layers as it is not part of the map data.
+
+// Vector dataset, using the protected areas from the data catalogue
+var protected_areas = ee.FeatureCollection("WCMC/WDPA/current/polygons");
+// One area is a feature, but all of the together is a FeatureCollection.
+// Add colour and a label to the layer for help navigating to it later.
+Map.addLayer(protected_areas, {color: 'darkgreen'}, 'Protected Areas');
+
