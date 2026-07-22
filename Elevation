@@ -128,3 +128,21 @@ var hillshade = terrain.select(['hillshade']);
 var taranaki = protected_areas.filter(ee.Filter.eq('NAME', 'Egmont National Park'));
 Map.addLayer(taranaki, {color: 'orange'}, 'Mt Taranaki')
 
+// Now to apply the first reducer, using .reduceRegion().
+// Requires a reducer (mean value), and a geometry (Taranaki NP) and a pixel scale from the SRTM dataset (90m).
+var slopeOutput = slope.reduceRegion({
+  reducer: ee.Reducer.mean(),
+  geometry: taranaki,
+  scale:90
+})
+print ('slopeOutput', slopeOutput)
+
+
+
+
+
+
+
+
+
+
