@@ -96,14 +96,15 @@ var nz_national_parks = protected_areas
 print ('Number of National Parks in NZ:', nz_national_parks.size())
 
 // Now that the layers are in place, we can move on to doing computations in Earth Engine directly on the images.
-// Turn off all of the Map.addLayer functions by turning them into comments
+// Turn off all of the Map.addLayer functions by turning them into comments.
 // Time to add new elevation layers.
 Map.addLayer(dataset, elevationVis, 'Elevation', true, 0.6);
 print(dataset);
 
-// (.add()) adds a constant to the entire data set
+// (.add()) adds a constant to the entire data set.
 var srtm_fixed = dataset.add(100)
 Map.addLayer(srtm_fixed, elevationVis, 'fixed srtm');
 
+// Can also filter pixels of a certain value threshold, using the .gt() function for images.
 
 
