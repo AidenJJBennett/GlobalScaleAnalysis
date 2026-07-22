@@ -6,7 +6,10 @@
 // Configure the map
 Map.setOptions('SATELLITE') // Sets map visual to satellite images.
 var snazzy = require("users/aazuspan/snazzy:styles");
-snazzy.addStyle("https://snazzymaps.com/style/48750/blank-map", "Blank");
+snazzy.addStyle("https://snazzymaps.com/style/48750/blank-map", "Blank"); // Another map visual option.
 
+// We want to observe Taranaki, New Zealand using the search to set coordinates for the map to snap to.
+Map.setCenter(174.0638, -39.298, 11);
 
-
+// Now we will search for a dataset in the data catalogue, specifically global elevations.
+// Use the search bar at the top and input SRTMd 
