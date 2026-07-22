@@ -88,3 +88,9 @@ var nz_pas = protected_areas.filter(ee.Filter.bounds(nz));
 print ('Number of PAs in NZ:', nz_pas.size());
 Map.addLayer(nz_pas, {color:'yellow'}, 'NZ PAs only');
 
+// While doing the work in steps is easier when learning, there are ways to do it all at once in a chain.
+var nz_national_parks = protected_areas
+    .filter(ee.Filter.eq('IUCN_CAT', 'II')) // filter only NPs
+    .filter(ee.Filter.bounds(nz)) // filter to NZ
+
+print ('Number of National Parks in NZ:', nz_national_parks.size())
