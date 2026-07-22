@@ -53,4 +53,13 @@ print(greet('World'));
 print(greet('Readers'));
 // Using the greet function instead of typing out the entire code again will help to keep your script less messy and save time.
 
+// As the program uses Git, it is possible when saving to add commit comments to track your progress and come back to later.
+
+// Earth Engine does not allow for external functions to be used or added like R, so you are restricted to only those natively within the program.
+// There are no packages, so you need to use the docs tab to find the tools that you can use. Clicking in the tool will open a tab that shows how it can be used. It may contain code snippets and the user guide will also show extra information.
+
+
+
+
+
 
