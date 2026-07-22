@@ -106,5 +106,6 @@ var srtm_fixed = dataset.add(100)
 Map.addLayer(srtm_fixed, elevationVis, 'fixed srtm');
 
 // Can also filter pixels of a certain value threshold, using the .gt() function for images.
-
+var elevGt1500 = dataset.greaterThan(1500) // All pixels with a value greater than 1500.
+Map.addLayer(elevGt1500) // Binary white == true
 
