@@ -49,7 +49,7 @@ print(my_hello_function('world'));
 var greet = function(name) {
     return 'Hello ' + name;
 };
-printer(greet('World'));
+print(greet('World'));
 print(greet('Readers'));
 
 
