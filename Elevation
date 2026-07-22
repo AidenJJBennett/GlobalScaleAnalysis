@@ -60,11 +60,13 @@ Map.addLayer(protected_areas, {color: 'darkgreen'}, 'Protected Areas');
 print('No. of protected areas:', protected_areas.size()); // 307004 protected areas globally
 
 // To view just national parks, we want to filter and select features from category II. 
-// Find the IUCN_CAT property of each feature
-print (protected_area.first())
-// Filter only for level II protected areas
+// Find the IUCN_CAT property of each feature.
+print (protected_areas.first())
+// Filter only for level II protected areas.
 var iucn_pa = protected_areas.filter(ee.Filter.eq('IUCN_CAT', 'II'));
 Map.addLayer(iucn_pa, {color: 'yellow'}, 'National Parks');
+// All national parks are now highlighted yellow on the map, while all other protected areas remain green.
 
-
-
+// Identify all national parks between 1980 and now
+var iucn_pre1980 = protected_areas.filter(ee.Filter.lte('STATUS_YR', 1980));
+Map.addLayer(iucn_pa, {color: 'white'}, 'PAs in 1980')
