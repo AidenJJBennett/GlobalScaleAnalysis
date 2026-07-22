@@ -54,5 +54,3 @@ print(greet('Readers'));
 // Using the greet function instead of typing out the entire code again will help to keep your script less messy and save time.
 
 
-
-
