@@ -1,5 +1,6 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
-var image = ee.Image("CGIAR/SRTM90_V4");
+var image = ee.Image("CGIAR/SRTM90_V4"),
+    table = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 // Workshop 1 - Data Visualization
 
