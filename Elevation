@@ -80,4 +80,11 @@ Map.addLayer(countries) // Add to map
 // We only want New Zealand, so will filter the data set
 var nz = countries.filter(ee.Filter.equals('country_na', 'New Zealand'));
 print (nz);
-Map.addLayer(nz);
+Map.addLayer(nz); // Add to map
+
+// Now that NZ is in its own feature collection, time to set a spatial filter.
+// This is done with the ee.Filter.bounds() function, similar to the filter by location in GIS
+var nz_pas = protected_areas.filter(ee.Filter.bounds(nz));
+print ('Number of PAs in NZ:', nz_pas.size());
+Map.addLayer(nz_pas, {color:'yellow'}, 'NZ PAs only');
+
