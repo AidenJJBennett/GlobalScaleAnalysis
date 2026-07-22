@@ -76,4 +76,4 @@ print(yearList); // This sends a request to the cloud server to run the code and
 // Geographic data will typically be in the form of images and features, the same as in GIS, stored as resters and vectors
 // A stack/time series will be an ImageCollection or FeatureCollection, composed of their geometry and the metadata as a dictionary.
 
-
+// Now that the practice work is done, it is time to try doing some proper data visualisation
