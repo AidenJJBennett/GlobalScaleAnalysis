@@ -146,10 +146,24 @@ var slopeOutput2 = taranakiSlope.reduceRegion({
   geometry: taranaki,
   scale:90
 })
-print ('slopeOutput2', slopeOutput2) // 
+print ('slopeOutput2', slopeOutput2) // 10.0362 same result
 
+// Now for the second aim, to find maximum and minimum elevation.
+// Maximum elevation, using ee.Reducer.max()
+var elevOutput_Max = dataset.reduceRegion({
+  reducer: ee.Reducer.max(),
+  geometry: taranaki,
+  scale:90 
+})
+print ('elevOutput_Max', elevOutput_Max) // Maximum is 
 
-
+// Minimum elevation, using ee.Reducer.min()
+var elevOutput_Min = dataset.reduceRegion({
+  reducer: ee.Reducer.min(), // we compute the min of all slope pixel values in the national park
+  geometry: taranaki,
+  scale:90 // pixel size in metres - get this from the metadata (ie. search for it)
+})
+print ('elevOutput_Min', elevOutput_Min) // Minumum is 
 
 
 
