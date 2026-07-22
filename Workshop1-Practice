@@ -77,6 +77,3 @@ print(yearList); // This sends a request to the cloud server to run the code and
 // A stack/time series will be an ImageCollection or FeatureCollection, composed of their geometry and the metadata as a dictionary.
 
 
-
-
-
