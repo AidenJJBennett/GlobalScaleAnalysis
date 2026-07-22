@@ -1,6 +1,8 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
 var image = ee.Image("CGIAR/SRTM90_V4"),
-    table = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017");
+    table = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017"),
+    imageCollection = ee.ImageCollection("WORLDCLIM/V1/MONTHLY"),
+    image2 = ee.Image("WORLDCLIM/V1/BIO");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 // Workshop 1 - Data Visualization
 
@@ -171,7 +173,51 @@ var elevOutput_MinMax = dataset.reduceRegion({
   geometry: taranaki,
   scale:90
 })
-print ('elevOutput_MinMax', elevOutput_MinMax)
+print ('elevOutput_MinMax', elevOutput_MinMax) //min 108m, max 2484m
 
+// Can also be used to find the area above 1500m, default for all computations is always m
+var areaGt1500m = elevGt1500
+  .multiply (ee.Image.pixelArea())
+  .reduceRegion({
+  reducer: ee.Reducer.sum(),
+  geometry: taranaki,
+  scale:90 
+})
+print ('The area of Taranaki above 1500m (m2)', areaGt1500m) // 1147443.341 m2
+print ('The area of Taranaki above 1500m (km2)', ee.Number(areaGt1500m.get('elevation')).divide(1000 * 1000)) // 11.474 km2
 
+// Reducers also work in a multi-layer image format to sum pixel values
+// Using the WORLDCLIM data, an image collection of monthly images
 
+// Import the data
+var dataset = ee.ImageCollection('WORLDCLIM/V1/MONTHLY');
+print (dataset) // 12 images where each one is a month
+
+// Select two months, in this case January and July
+var jan_climate = ee.Image ("WORLDCLIM/V1/MONTHLY/01")
+var july_climate = ee.Image ("WORLDCLIM/V1/MONTHLY/07")
+
+// Select average temperature bands
+var jan_climate_avg = jan_climate.select('tavg')
+var july_climate_avg = july_climate.select('tavg')
+
+// Set vis parameters
+var meanTemperatureVis = {
+  min: -40,
+  max: 30,
+  palette: ['blue', 'purple', 'cyan', 'green', 'yellow', 'red'],
+};
+
+Map.addLayer(jan_climate_avg, meanTemperatureVis, 'janClimate')
+Map.addLayer(july_climate_avg, meanTemperatureVis, 'julyClimate')
+// Note the pixel scaling error and fix it
+// Need to divide all pixel values by 10, or multiply by .1 (.multiply(0.1)
+
+// Instead reduce to the yearly average
+var annualMeanTemperature = dataset
+  .select('tavg')
+  .mean() // this is the reducer
+  .multiply(0.1); // scale pixels to real values
+
+Map.setCenter(71.7, 52.4, 3);
+Map.addLayer(annualMeanTemperature, meanTemperatureVis, 'Mean Annual Temperature');
