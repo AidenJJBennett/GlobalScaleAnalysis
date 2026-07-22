@@ -115,7 +115,7 @@ Map.addLayer(elevGt1500.selfMask(), {palette:'fuchsia'}, 'gt 1500m', true, 0.7);
 // Add labels and visual changes to the new layer, all areas >1500m are now pink.
 
 // More complex functions can be done, below using them to view the grade of the terrain
-var terrain = ee.Terrain.product(dataset);
+var terrain = ee.Terrain.products(dataset);
 print ('terrain', terrain );
 // Make images of the desired bands
 var slope = terrain.select(['slope']);
