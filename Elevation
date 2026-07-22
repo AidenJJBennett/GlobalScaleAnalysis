@@ -75,6 +75,9 @@ Map.addLayer(iucn_pa, {color: 'white'}, 'PAs in 1980')
 // To do country specific, use the search bar to find a data set
 var countries = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017");
 print(countries) // Look at the variable names/values
-Map.addLayer(countries) // Add to map
+// Map.addLayer(countries) // Add to map
 
-
+// We only want New Zealand, so will filter the data set
+var nz = countries.filter(ee.Filter.equals('country_na', 'New Zealand'));
+print (nz);
+Map.addLayer(nz);
