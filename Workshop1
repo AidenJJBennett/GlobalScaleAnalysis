@@ -39,8 +39,18 @@ var cityData = {
 }; // The {} brackets creates the dictionary that stores the variable names, and only after the ; is placed at the end will the object be considered complete.
 print(cityData) // It will still show an object in the console, but the list has each variables name and value listed together.
 
+// Functions store technical code in one place and let it be rerun later in the script, often common operations.
+// Some examples of functions
+var my_hello_function = function(string) {
+  return 'Hello ' + string + '!';
+};
+print(my_hello_function('world'));
 
-
+var greet = function(name) {
+    return 'Hello ' + name;
+};
+printer(greet('World'));
+print(greet('Readers'));
 
 
 
