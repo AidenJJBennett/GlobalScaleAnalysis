@@ -73,8 +73,8 @@ print (result, 'Earth Engine way'); // The result is the same, but it takes a bi
 var yearList = ee.List.sequence(1980, 2020, 5); // ee.List.sequence creates a list of values between the given start and end values, in this case from between 1980 and 2020 in instances of 5.
 print(yearList); // This sends a request to the cloud server to run the code and then will return the result once done.
 
-
-
+// Geographic data will typically be in the form of images and features, the same as in GIS, stored as resters and vectors
+// A stack/time series will be an ImageCollection or FeatureCollection, composed of their geometry and the metadata as a dictionary.
 
 
 
