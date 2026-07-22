@@ -194,12 +194,12 @@ var dataset = ee.ImageCollection('WORLDCLIM/V1/MONTHLY');
 print (dataset) // 12 images where each one is a month
 
 // Select two months, in this case January and July
-var jan_climate = ee.Image ("WORLDCLIM/V1/MONTHLY/01")
-var july_climate = ee.Image ("WORLDCLIM/V1/MONTHLY/07")
+var jan_climate = ee.Image("WORLDCLIM/V1/MONTHLY/01")
+var july_climate = ee.Image("WORLDCLIM/V1/MONTHLY/07")
 
 // Select average temperature bands
 var jan_climate_avg = jan_climate.select('tavg')
-var july_climate_avg = july_climate.select('tavg')
+var july_climate_avg = july_climate.select('tavg').mean(0.1)
 
 // Set vis parameters
 var meanTemperatureVis = {
