@@ -22,11 +22,10 @@ print(hadal)
 Map.addLayer(hadal)
 
 // Abyssal plains
-//var abyss = bedrock.
-//print(abyss)
+var abyssFilter 
 
 // Continental and island slopes
-//var slopes = 
+
 //print(slopes)
 
 // Submarine canyons
