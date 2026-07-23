@@ -16,20 +16,25 @@ print(bedrock)
 Map.addLayer(bedrock)
 
 // Create new feature layers for the desired ecosystem types
-// Hadal trenched and troughs
-var hadal = bedrock.gt(-6000).selfMask()
+// Hadal trenched and troughs (>6000m)
+var hadal = bedrock.lt(-6000).selfMask()
 print(hadal)
 Map.addLayer(hadal)
 
-// Abyssal plains
-//var abyssFilter 
+// Abyssal plains (3000-6000m)
+var abyss = bedrock.lt(-3000)
+.and(bedrock.gt(-6000))
+.selfMask()
+print(abyss)
+Map.addLayer(abyss)
 
-// Continental and island slopes
+// Continental and island slopes (250-3000m)
 
 //print(slopes)
 
-// Submarine canyons
-
-
+// Submarine canyons (>200m, >6 degree slope)
+var depthsub = bedrock.lt(-200)
+var slope = ee.Terrain.slope(bedrock)
+var slopeMask = slope.gt(6)
 
 
