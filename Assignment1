@@ -12,10 +12,10 @@ print(ETOPO1_data)
 Map.addLayer(ETOPO1_data)
 
 // Seperate out the bedrock band
-var ocean = ETOPO1_data(ee.Filter.equals('bands', '0'));
+var ocean = ETOPO1_data(ee.Filter.eq('bedrock', '0'));
 
 
 
 // Create new feature layers for the desired ecosystem types
-
 var hadal = ETOPO1.gt(6000).selfMask();
+var 
