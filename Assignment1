@@ -16,4 +16,21 @@ print(bedrock)
 Map.addLayer(bedrock)
 
 // Create new feature layers for the desired ecosystem types
-var hadal = bedrock.
+// Hadal trenched and troughs
+var hadal = bedrock.gt(-6000).selfMask()
+print(hadal)
+Map.addLayer(hadal)
+
+// Abyssal plains
+//var abyss = bedrock.
+//print(abyss)
+
+// Continental and island slopes
+//var slopes = 
+//print(slopes)
+
+// Submarine canyons
+//var sub = bedrock.gt(-200)
+//print(sub)
+
+
