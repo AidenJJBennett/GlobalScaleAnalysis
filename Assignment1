@@ -16,5 +16,4 @@ print(ETOPO1);
 
 // Create new feature layers for the desired ecosystem types
 
-var hadal = ETOPO1.lt(6000)
-var abyss = ETOPO1.gt(3000).and.lt(6000)
+var hadal = ETOPO1.gt(6000).selfMask();
