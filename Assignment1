@@ -11,9 +11,8 @@ var ETOPO1_data = ee.Image("NOAA/NGDC/ETOPO1");
 print(ETOPO1_data)
 Map.addLayer(ETOPO1_data)
 
+// Seperate out the bedrock band
 var ocean = ETOPO1_data(ee.Filter.equals('bands', '0'));
-
-// Mask areas not needed for the map (land)
 
 
 
