@@ -8,7 +8,8 @@ var ETOPO1 = ee.Image("NOAA/NGDC/ETOPO1");
 // Import the dataset
 // The data used is the ETOPO1 data set, specifically using the bedrock band.
 var ETOPO1 = ee.Image("NOAA/NGDC/ETOPO1");
-print(ETOPO1);
+
+var ocean = ee.Filter.
 
 // Mask areas not needed for the map (land)
 
