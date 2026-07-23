@@ -231,18 +231,11 @@ var trueColourVis = {
 };
 Map.setCenter(146.746, -19.529, 9);
 Map.addLayer(trueColour, trueColourVis, 'True Colour Landsat');
+// Map is now centered above the Townsville area
 
-// .median will find the median pixel value for all images, in this case 42 layers
+// .median will find the median pixel value for all images, in this case 42 layers.
 var LandsatMedian = trueColour.median()
 Map.addLayer(LandsatMedian, trueColourVis, 'True Color Median');
+// Clouds should now be mostly or entirely gone from the map
 
 // End of section
-
-
-
-
-
-
-
-
-
