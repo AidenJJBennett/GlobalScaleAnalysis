@@ -230,11 +230,11 @@ var trueColourVis = {
   max: 0.4,
 };
 Map.setCenter(146.746, -19.529, 9);
-Map.addLayer(trueColour, trueColorVis, 'True Colour Landsat');
+Map.addLayer(trueColour, trueColourVis, 'True Colour Landsat');
 
 // .median will find the median pixel value for all images, in this case 42 layers
 var LandsatMedian = trueColour.median()
-Map.addLayer(LandsatMedian, trueColorVis, 'True Color Median');
+Map.addLayer(LandsatMedian, trueColourVis, 'True Color Median');
 
 // End of section
 
