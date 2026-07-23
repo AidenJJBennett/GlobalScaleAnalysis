@@ -17,6 +17,7 @@ print(ETOPO1_data)
 var bedrock = ETOPO1_data.select('bedrock');
 print(bedrock)
 Map.addLayer(bedrock, {palette:['#CFE8F3']});
+Map.setCenter(134, -28, 4);
 
 // Create new feature layers for the desired ecosystem types
 // Hadal trenches and troughs (>6000m)
