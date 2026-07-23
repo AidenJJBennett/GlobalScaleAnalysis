@@ -9,13 +9,11 @@ var ETOPO1 = ee.Image("NOAA/NGDC/ETOPO1");
 // The data used is the ETOPO1 data set, specifically using the bedrock band.
 var ETOPO1_data = ee.Image("NOAA/NGDC/ETOPO1");
 print(ETOPO1_data)
-Map.addLayer(ETOPO1_data)
 
 // Seperate out the bedrock band
-var ocean = ETOPO1_data(ee.Filter.eq('bedrock', '0'));
-
-
+var bedrock = ETOPO1_data.select('bedrock');
+print(bedrock)
+Map.addLayer(bedrock)
 
 // Create new feature layers for the desired ecosystem types
-var hadal = ETOPO1.gt(6000).selfMask();
-var 
+var hadal = bedrock.
