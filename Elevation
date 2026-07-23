@@ -2,7 +2,8 @@
 var image = ee.Image("CGIAR/SRTM90_V4"),
     table = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017"),
     imageCollection = ee.ImageCollection("WORLDCLIM/V1/MONTHLY"),
-    image2 = ee.Image("WORLDCLIM/V1/BIO");
+    image2 = ee.Image("WORLDCLIM/V1/BIO"),
+    imageCollection2 = ee.ImageCollection("LANDSAT/LC08/C02/T1_TOA");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 // Workshop 1 - Data Visualization
 
@@ -199,7 +200,7 @@ var july_climate = ee.Image("WORLDCLIM/V1/MONTHLY/07")
 
 // Select average temperature bands
 var jan_climate_avg = jan_climate.select('tavg')
-var july_climate_avg = july_climate.select('tavg').multiply(0.1)
+var july_climate_avg = july_climate.select('tavg').multiply(0.1) // Pixels too big, divide values by 10.
 
 // Set vis parameters
 var meanTemperatureVis = {
@@ -210,14 +211,38 @@ var meanTemperatureVis = {
 
 Map.addLayer(jan_climate_avg, meanTemperatureVis, 'janClimate')
 Map.addLayer(july_climate_avg, meanTemperatureVis, 'julyClimate')
-// Note the pixel scaling error and fix it
-// Need to divide all pixel values by 10, or multiply by .1 (.multiply(0.1)
 
 // Instead reduce to the yearly average
 var annualMeanTemperature = dataset
   .select('tavg')
-  .mean() // this is the reducer
-  .multiply(0.1); // scale pixels to real values
-
+  .mean()
+  .multiply(0.1);
 Map.setCenter(71.7, 52.4, 3);
 Map.addLayer(annualMeanTemperature, meanTemperatureVis, 'Mean Annual Temperature');
+// Global mean temperatures now layered on top.
+
+// Clouds can cause issues, so import a new data set containing all LANDSAT images from 2017.
+var dataset = ee.ImageCollection('LANDSAT/LC08/C02/T1_TOA')
+  .filterDate('2017-01-01', '2017-12-31'); // only images from 2017
+var trueColour = dataset.select(['B4', 'B3', 'B2']);
+var trueColourVis = {
+  min: 0.0,
+  max: 0.4,
+};
+Map.setCenter(146.746, -19.529, 9);
+Map.addLayer(trueColour, trueColorVis, 'True Colour Landsat');
+
+// .median will find the median pixel value for all images, in this case 42 layers
+var LandsatMedian = trueColour.median()
+Map.addLayer(LandsatMedian, trueColorVis, 'True Color Median');
+
+// End of section
+
+
+
+
+
+
+
+
+
