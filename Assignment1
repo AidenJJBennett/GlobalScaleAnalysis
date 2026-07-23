@@ -22,14 +22,18 @@ print(hadal)
 Map.addLayer(hadal)
 
 // Abyssal plains
-var abyssFilter 
+//var abyssFilter 
 
 // Continental and island slopes
 
 //print(slopes)
 
 // Submarine canyons
-//var sub = bedrock.gt(-200)
-//print(sub)
+var slopebedrock = slope.reduceRegion({
+  reducer: ee.Reducer.mean(),
+  geometry: bedrock,
+  scale:90
+})
+
 
 
