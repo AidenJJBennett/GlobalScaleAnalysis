@@ -51,4 +51,16 @@ Map.addLayer(sub, {palette:['yellow']}, 'Canyons');
 var countries = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017")
 
 // Ocean temperatures
-var temp = ee.ImageCollection("JAXA/GCOM-C/L3/OCEAN/SST/V2")
+var temp = ee.ImageCollection('JAXA/GCOM-C/L3/OCEAN/SST/V1')
+                .filterDate('2020-01-01', '2021-01-01')
+
+var vis = {
+  bands: ['SST_AVE'],
+  min: 0,
+  max: 30,
+  palette: ['000000', '005aff', '43c8c8', 'fff700', 'ff0000'],
+};
+
+Map.setCenter(128.45, 33.33, 5);
+
+Map.addLayer(temp, vis, 'Sea Surface Temperature');
