@@ -28,14 +28,48 @@ var abyss = bedrock.lte(-3000)
       .and(bedrock.gte(-6000))
       .selfMask();
 print(abyss);
-Map.addLayer(abyss, {palette:['blue']}, 'Abyssal Plains');
+var visabyss = {
+  min: -6000,
+  max: -3000,
+  palette: [
+    '#081d58',
+    '#225ea8',
+    '#41b6c4',
+    '#7fcdbb',
+    '#c7e9b4',
+    '#ffffcc'
+  ]
+};
+var abysscol = bedrock.updateMask(
+  bedrock.gt(-6000).and(bedrock.lt(-3000))
+);
+Map.addLayer(abysscol, visabyss, 'Abyssal Plains');
 
 // Continental and island slopes (250-3000m)
 var slope = bedrock.lte(-250)
       .and(bedrock.gte(-3000))
       .selfMask();
 print(slope);
-Map.addLayer(slope, {palette:['red']}, 'Continental Slopes');
+var visabyss = {
+  min: -3000,
+  max: -250,
+  palette: [
+  '#440154',
+  '#482878',
+  '#3E4989',
+  '#31688E',
+  '#26828E',
+  '#1F9E89',
+  '#35B779',
+  '#6DCD59',
+  '#B4DE2C',
+  '#FDE725'
+  ]
+};
+var slopecol = bedrock.updateMask(
+  bedrock.gt(-3000).and(bedrock.lt(-250))
+);
+Map.addLayer(slopecol, visabyss, 'Continental Slopes');
 
 // Submarine canyons (>200m, >6 degree slope)
 var depthsub = bedrock.lte(-200);
@@ -49,18 +83,4 @@ Map.addLayer(sub, {palette:['yellow']}, 'Canyons');
 
 //Country polygons
 var countries = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017")
-
-// Ocean temperatures
-var temp = ee.ImageCollection('JAXA/GCOM-C/L3/OCEAN/SST/V1')
-                .filterDate('2020-01-01', '2021-01-01')
-
-var vis = {
-  bands: ['SST_AVE'],
-  min: 0,
-  max: 30,
-  palette: ['000000', '005aff', '43c8c8', 'fff700', 'ff0000'],
-};
-
-Map.setCenter(128.45, 33.33, 5);
-
-Map.addLayer(temp, vis, 'Sea Surface Temperature');
+Map.addLayer(countries)
