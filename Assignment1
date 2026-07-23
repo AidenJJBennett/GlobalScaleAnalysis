@@ -39,7 +39,10 @@ Map.addLayer(slope, {palette:['red']}, 'Continental Slopes');
 var depthsub = bedrock.lte(-200);
 var slope = ee.Terrain.slope(bedrock);
 var slopesub = slope.gte(6);
-var sub = bedrock.updateMask(depthsub.and(slopesub)).selfMask();
+var sub = bedrock.updateMask(depthsub.and(slopesub));
 print(sub)
 Map.addLayer(sub, {palette:['yellow']}, 'Canyons');
 
+// Raster maps are complete, now to add the vector
+// I have chosen a map of countries borders and a data set of protected areas
+var 
