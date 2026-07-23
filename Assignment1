@@ -1,7 +1,8 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
 var ETOPO1 = ee.Image("NOAA/NGDC/ETOPO1"),
     table = ee.FeatureCollection("WCMC/WDPA/current/polygons"),
-    imageCollection = ee.ImageCollection("JAXA/GCOM-C/L3/OCEAN/SST/V2");
+    imageCollection = ee.ImageCollection("JAXA/GCOM-C/L3/OCEAN/SST/V2"),
+    geometry = /* color: #d63000 */ee.Geometry.MultiPoint();
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 // Assignment: Mapping the world's deep ocean ecosystems
 // THis is the first major assessment of the module, and will be broken into four sections.
@@ -15,7 +16,7 @@ print(ETOPO1_data)
 // Seperate out the bedrock band
 var bedrock = ETOPO1_data.select('bedrock');
 print(bedrock)
-Map.addLayer(bedrock)
+Map.addLayer(bedrock, {palette:['#CFE8F3']});
 
 // Create new feature layers for the desired ecosystem types
 // Hadal trenches and troughs (>6000m)
@@ -82,5 +83,9 @@ Map.addLayer(sub, {palette:['yellow']}, 'Canyons');
 // Raster maps are complete, now to add vectors
 
 //Country polygons
-var countries = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017")
-Map.addLayer(countries)
+var countries = ee.FeatureCollection("FAO/GAUL/2015/level0");
+Map.addLayer(countries.style({
+  color: '#999999',
+  width: 0.5,
+  fillColor: '000000'
+}));
