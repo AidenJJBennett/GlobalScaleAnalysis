@@ -29,11 +29,7 @@ Map.addLayer(hadal)
 //print(slopes)
 
 // Submarine canyons
-var slopebedrock = slope.reduceRegion({
-  reducer: ee.Reducer.mean(),
-  geometry: bedrock,
-  scale:90
-})
+
 
 
 
