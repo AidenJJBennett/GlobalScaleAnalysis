@@ -45,4 +45,7 @@ Map.addLayer(sub, {palette:['yellow']}, 'Canyons');
 
 // Raster maps are complete, now to add the vector
 // I have chosen a map of countries borders and a data set of protected areas
-var 
+var countries = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017");
+Map.addLayer(countries)
+
+var protected_areas = ee.
