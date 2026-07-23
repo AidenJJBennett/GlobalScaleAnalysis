@@ -22,7 +22,7 @@ Map.addLayer(bedrock, {palette:['#CFE8F3']});
 // Hadal trenches and troughs (>6000m)
 var hadal = bedrock.lte(-6000).selfMask();
 print(hadal);
-Map.addLayer(hadal, {palette:['green']}, 'Hadal Trenches');
+Map.addLayer(hadal, {palette:['red']}, 'Hadal Trenches');
 
 // Abyssal plains (3000-6000m)
 var abyss = bedrock.lte(-3000)
@@ -78,7 +78,7 @@ var slope = ee.Terrain.slope(bedrock);
 var slopesub = slope.gte(6);
 var sub = bedrock.updateMask(depthsub.and(slopesub));
 print(sub)
-Map.addLayer(sub, {palette:['yellow']}, 'Canyons');
+Map.addLayer(sub, {palette:['orange']}, 'Canyons');
 
 // Raster maps are complete, now to add vectors
 
