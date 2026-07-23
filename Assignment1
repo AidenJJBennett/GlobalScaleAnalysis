@@ -1,6 +1,7 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
 var ETOPO1 = ee.Image("NOAA/NGDC/ETOPO1"),
-    table = ee.FeatureCollection("WCMC/WDPA/current/polygons");
+    table = ee.FeatureCollection("WCMC/WDPA/current/polygons"),
+    imageCollection = ee.ImageCollection("JAXA/GCOM-C/L3/OCEAN/SST/V2");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 // Assignment: Mapping the world's deep ocean ecosystems
 // THis is the first major assessment of the module, and will be broken into four sections.
@@ -45,7 +46,9 @@ print(sub)
 Map.addLayer(sub, {palette:['yellow']}, 'Canyons');
 
 // Raster maps are complete, now to add vectors
-// I have chosen a map of land area and countries borders, and a data set of protected .
-var countries = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017");
-Map.addLayer(countries, {palette:['black']}, 'Country Borders');
 
+//Country polygons
+var countries = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017")
+
+// Ocean temperatures
+var temp = ee.ImageCollection("JAXA/GCOM-C/L3/OCEAN/SST/V2")
