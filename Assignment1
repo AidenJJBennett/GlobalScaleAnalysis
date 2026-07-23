@@ -43,8 +43,8 @@ var sub = bedrock.updateMask(depthsub.and(slopesub));
 print(sub)
 Map.addLayer(sub, {palette:['yellow']}, 'Canyons');
 
-// Raster maps are complete, now to add the vector
-// I have chosen a map of countries borders and a data set of protected areas
+// Raster maps are complete, now to add vectors
+// I have chosen a map of land area and countries borders, and a data set of protected recognized marine areas.
 var countries = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017");
 Map.addLayer(countries)
 
