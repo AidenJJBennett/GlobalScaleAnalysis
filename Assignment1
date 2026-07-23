@@ -95,13 +95,7 @@ Map.addLayer(countries.style({
 /// EEZ Map
 var eez_border = ee.FeatureCollection("projects/mb5370-global-data-analyses/assets/eez_boundaries");
 Map.addLayer(eez_border, {
-  color: '0096FF',
-  fillColor: '00000000',
+  color: '000000',
+  fillColor: '000000',
   width: 1
 }, 'EEZ');
-
-var eez = ee.FeatureCollection("projects/mb5370-globl-data-analyses/assets/eez")
-Map.addLayer(eez.style({
-  color: '#4A90E2',
-  fillColor: '4A90E220'
-}), {}, 'EEZ');
