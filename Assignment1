@@ -1,0 +1,10 @@
+/**** Start of imports. If edited, may not auto-convert in the playground. ****/
+var ETOPO1 = ee.Image("NOAA/NGDC/ETOPO1");
+/***** End of imports. If edited, may not auto-convert in the playground. *****/
+// Assignment: Mapping the world's deep ocean ecosystems
+// THis is the first major assessment of the module, and will be broken into four sections.
+// 1. Import the data, 2. Build raster map of the major ecosystem types, 3. Add a vector dataset, and 4. visualize using a standalone earth engine script.
+
+// Import the dataset
+// The data used is the ETOPO1 data set, 
+var ETOPO1 
