@@ -107,7 +107,7 @@ var title = ui.Label({
 panel.add(title);
 
 panel.add(ui.Label(
-  'Interactive map of Australian deep-sea habitats and environmental features.',
+  'Interactive map of Australian deep-sea habitats and environmental features. Due to the high data volume, river areas and watersheds are hidden by default but can be viewed by activating the layer. It is recommended to zoom into a desired area before activating the layer',
   {
     fontSize: '13px',
     color: '#555555',
