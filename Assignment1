@@ -88,10 +88,10 @@ var eez_border = ee.FeatureCollection("projects/mb5370-global-data-analyses/asse
 // App Building
 //UI
 var map = ui.Map();
+map.setCenter(134, -28, 4);
 
-// Title
 var title = ui.Label({
-  value: 'Deep Sea Habitats Around Australia',
+  value: 'Australian Deep Sea Habitats',
   style: {
     fontWeight: 'bold',
     fontSize: '24px',
@@ -124,7 +124,6 @@ map.addLayer(countries.style({
   width: 0.5,
   fillColor: '000000'
 }));
-map.setCenter(134, -28, 4);
 
 ui.root.clear();
 ui.root.add(map);
@@ -136,15 +135,7 @@ var checkbox = ui.Checkbox({
 });
 
 checkbox.onChange(function(checked) {
-  map.layers().get(2).setShown(checked);
+  map.layers().get(7).setShown(checked);
 });
 
 panel.add(checkbox);
-
-// Dropdown menu
-var dropdown = ui.Select({
-  items: ['Slope', 'Depth', 'Protected Areas'],
-  placeholder: 'Choose layer'
-});
-
-panel.add(dropdown);
