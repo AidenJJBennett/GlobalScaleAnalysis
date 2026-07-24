@@ -74,8 +74,11 @@ print(sub)
 //Country polygons
 var countries = ee.FeatureCollection("FAO/GAUL/2015/level0");
 
-/// EEZ Map
+// EEZ Map
 var eez_border = ee.FeatureCollection("projects/mb5370-global-data-analyses/assets/eez_boundaries");
+
+// Rivers
+var rivers = ee.FeatureCollection("WWF/HydroSHEDS/v1/FreeFlowingRivers");
 
 // App Building
 // Create map
@@ -122,24 +125,28 @@ var bedrockMap = ui.Map.Layer(
   bedrock, 
   {palette:['#CFE8F3']}
 );
+
 var hadalMap = ui.Map.Layer(
   hadal, 
   {palette:['red']}, 
   'Hadal Trenches',
   true
 );
+
 var abyssMap = ui.Map.Layer(
   abysscol, 
   visabyss, 
   'Abyssal Plains',
   true
 );
+
 var slopeMap = ui.Map.Layer(
   slopecol, 
   visslope, 
   'Continental Slopes',
   true
 );
+
 var subMap = ui.Map.Layer(
   sub, 
   {palette:['orange']}, 
@@ -152,11 +159,22 @@ var eezMap = ui.Map.Layer(eez_border, {
   width: 1
 }, 'EEZ',
   true);
+  
 var countriesMap = ui.Map.Layer(countries.style({
   color: '#999999',
   width: 0.5,
   fillColor: '000000'
 }));
+
+var riversMap = ui.Map.Layer(
+  rivers.style({
+    color: '#4DA6FF',
+    width: 1
+  }),
+  {},
+  'Rivers',
+  false   // hidden by default
+);
 
 // Add Layers
 map.layers().add(bedrockMap);
@@ -166,6 +184,7 @@ map.layers().add(slopeMap);
 map.layers().add(subMap);
 map.layers().add(eezMap);
 map.layers().add(countriesMap);
+map.layers().add(riversMap);
 
 // Checkboxes
 function addCheckbox(layer, name){
@@ -191,7 +210,8 @@ addCheckbox(hadalMap, 'Hadal Trenches');
 addCheckbox(abyssMap, 'Abyssal Plains');
 addCheckbox(slopeMap, 'Continental Slopes');
 addCheckbox(subMap, 'Submarine Canyons');
-addCheckbox(eezMap, 'EEZs')
+addCheckbox(eezMap, 'EEZs');
+addCheckbox(riversMap, 'Rivers');
 
 // Legend
 function addLegend(titleText, color){
@@ -221,6 +241,7 @@ panel.add(ui.Label('Legend', {
 
 addLegend('Hadal Trenches', 'red');
 addLegend('Submarine Canyons', 'orange');
+addLegend('Rivers', '#4DA6FF');
 
 // Continental Slope Legend
 panel.add(ui.Label({
