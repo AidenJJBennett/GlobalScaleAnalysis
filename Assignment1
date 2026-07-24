@@ -200,3 +200,34 @@ addCheckbox(abyssMap, 'Abyssal Plains');
 addCheckbox(slopeMap, 'Continental Slopes');
 addCheckbox(subMap, 'Submarine Canyons');
 addCheckbox(eezMap, 'EEZs')
+
+// Legend
+function addLegend(titleText, color){
+
+  var row = ui.Panel({
+    layout: ui.Panel.Layout.Flow('horizontal')
+  });
+
+  row.add(ui.Label({
+    style:{
+      backgroundColor: color,
+      padding:'8px',
+      margin:'0 8px 4px 0'
+    }
+  }));
+
+  row.add(ui.Label(titleText));
+
+  panel.add(row);
+}
+
+panel.add(ui.Label('Legend', {
+  fontWeight:'bold',
+  fontSize:'16px',
+  margin:'15px 0 8px 0'
+}));
+
+addLegend('Hadal Trenches', 'red');
+addLegend('Submarine Canyons', 'orange');
+addLegend('Abyssal Plains', '#5E81AC');
+addLegend('Continental Slopes', '#9EC5FE');
