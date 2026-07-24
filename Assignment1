@@ -181,9 +181,9 @@ map.layers().add(hadalMap);
 map.layers().add(abyssMap);
 map.layers().add(slopeMap);
 map.layers().add(subMap);
-map.layers().add(eezMap);
 map.layers().add(countriesMap);
 map.layers().add(riversMap);
+map.layers().add(eezMap)
 
 // Checkboxes
 function addCheckbox(layer, name){
