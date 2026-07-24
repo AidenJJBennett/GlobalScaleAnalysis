@@ -86,56 +86,117 @@ var countries = ee.FeatureCollection("FAO/GAUL/2015/level0");
 var eez_border = ee.FeatureCollection("projects/mb5370-global-data-analyses/assets/eez_boundaries");
 
 // App Building
-//UI
+// Create map
 var map = ui.Map();
 map.setCenter(134, -28, 4);
 
+// Sidebar
+var panel = ui.Panel({
+  style: {
+    width: '320px',
+    padding: '12px'
+  }
+});
+
+// Title
 var title = ui.Label({
   value: 'Australian Deep Sea Habitats',
   style: {
     fontWeight: 'bold',
-    fontSize: '24px',
-    margin: '10px'
+    fontSize: '26px',
+    margin: '0 0 10px 0',
+    color: '#003366'
   }
 });
 
-// Create panel
-var panel = ui.Panel({
-  widgets: [title],
-  style: {
-    width: '300px',
-    padding: '10px'
-  }
-});
+panel.add(title);
 
-// Build UI
-map.addLayer(bedrock, {palette:['#CFE8F3']});
-map.addLayer(hadal, {palette:['red']}, 'Hadal Trenches');
-map.addLayer(abysscol, visabyss, 'Abyssal Plains');
-map.addLayer(slopecol, visabyss, 'Continental Slopes');
-map.addLayer(sub, {palette:['orange']}, 'Canyons');
-map.addLayer(eez_border, {
+panel.add(ui.Label(
+  'Interactive map of Australian deep-sea habitats and environmental features.',
+  {
+    fontSize: '13px',
+    color: '#555555',
+    margin: '0 0 15px 0'
+  }
+));
+
+// Build interface
+ui.root.clear();
+ui.root.add(panel);
+ui.root.add(map);
+
+// Add Map Layers
+var bedrockMap = ui.Map.Layer(
+  bedrock, 
+  {palette:['#CFE8F3']}
+);
+var hadalMap = ui.Map.Layer(
+  hadal, 
+  {palette:['red']}, 
+  'Hadal Trenches',
+  true
+);
+var abyssMap = ui.Map.Layer(
+  abysscol, 
+  visabyss, 
+  'Abyssal Plains',
+  true
+);
+var slopeMap = ui.Map.Layer(
+  slopecol, 
+  visabyss, 
+  'Continental Slopes',
+  true
+);
+var subMap = ui.Map.Layer(
+  sub, 
+  {palette:['orange']}, 
+  'Canyons',
+  true
+);
+var eezMap = ui.Map.Layer(eez_border, {
   color: '000000',
   fillColor: '000000',
   width: 1
-}, 'EEZ');
-map.addLayer(countries.style({
+}, 'EEZ',
+  true);
+var countriesMap = ui.Map.Layer(countries.style({
   color: '#999999',
   width: 0.5,
   fillColor: '000000'
 }));
 
-ui.root.clear();
-ui.root.add(map);
+// Add Layers
+map.layers().add(bedrockMap);
+map.layers().add(hadalMap);
+map.layers().add(abyssMap);
+map.layers().add(slopeMap);
+map.layers().add(subMap);
+map.layers().add(eezMap);
+map.layers().add(countriesMap);
 
 // Checkboxes
-var checkbox = ui.Checkbox({
-  label: 'Show Marine Protected Areas',
-  value: true
-});
+function addCheckbox(layer, name){
 
-checkbox.onChange(function(checked) {
-  map.layers().get(7).setShown(checked);
-});
+  var checkbox = ui.Checkbox({
+    label: name,
+    value: true
+  });
 
-panel.add(checkbox);
+  checkbox.onChange(function(checked){
+    layer.setShown(checked);
+  });
+
+  panel.add(checkbox);
+}
+
+panel.add(ui.Label('Layers', {
+  fontWeight:'bold',
+  fontSize:'16px'
+}));
+
+addCheckbox(hadalMap, 'Hadal Trenches');
+addCheckbox(abyssMap, 'Abyssal Plains');
+addCheckbox(slopeMap, 'Continental Slopes');
+addCheckbox(subMap, 'Submarine Canyons');
+addCheckbox(eezMap, 'EEZs')
