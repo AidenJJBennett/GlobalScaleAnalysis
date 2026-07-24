@@ -17,14 +17,11 @@ print(ETOPO1_data)
 // Seperate out the bedrock band
 var bedrock = ETOPO1_data.select('bedrock');
 print(bedrock)
-Map.addLayer(bedrock, {palette:['#CFE8F3']});
-Map.setCenter(134, -28, 4);
 
 // Create new feature layers for the desired ecosystem types
 // Hadal trenches and troughs (>6000m)
 var hadal = bedrock.lte(-6000).selfMask();
 print(hadal);
-Map.addLayer(hadal, {palette:['red']}, 'Hadal Trenches');
 
 // Abyssal plains (3000-6000m)
 var abyss = bedrock.lte(-3000)
@@ -46,7 +43,6 @@ var visabyss = {
 var abysscol = bedrock.updateMask(
   bedrock.gt(-6000).and(bedrock.lt(-3000))
 );
-Map.addLayer(abysscol, visabyss, 'Abyssal Plains');
 
 // Continental and island slopes (250-3000m)
 var slope = bedrock.lte(-250)
@@ -72,7 +68,7 @@ var visabyss = {
 var slopecol = bedrock.updateMask(
   bedrock.gt(-3000).and(bedrock.lt(-250))
 );
-Map.addLayer(slopecol, visabyss, 'Continental Slopes');
+
 
 // Submarine canyons (>200m, >6 degree slope)
 var depthsub = bedrock.lte(-200);
@@ -80,22 +76,75 @@ var slope = ee.Terrain.slope(bedrock);
 var slopesub = slope.gte(6);
 var sub = bedrock.updateMask(depthsub.and(slopesub));
 print(sub)
-Map.addLayer(sub, {palette:['orange']}, 'Canyons');
 
 // Raster maps are complete, now to add vectors
 
 //Country polygons
 var countries = ee.FeatureCollection("FAO/GAUL/2015/level0");
-Map.addLayer(countries.style({
-  color: '#999999',
-  width: 0.5,
-  fillColor: '000000'
-}));
 
 /// EEZ Map
 var eez_border = ee.FeatureCollection("projects/mb5370-global-data-analyses/assets/eez_boundaries");
-Map.addLayer(eez_border, {
+
+// App Building
+//UI
+var map = ui.Map();
+
+// Title
+var title = ui.Label({
+  value: 'Deep Sea Habitats Around Australia',
+  style: {
+    fontWeight: 'bold',
+    fontSize: '24px',
+    margin: '10px'
+  }
+});
+
+// Create panel
+var panel = ui.Panel({
+  widgets: [title],
+  style: {
+    width: '300px',
+    padding: '10px'
+  }
+});
+
+// Build UI
+map.addLayer(bedrock, {palette:['#CFE8F3']});
+map.addLayer(hadal, {palette:['red']}, 'Hadal Trenches');
+map.addLayer(abysscol, visabyss, 'Abyssal Plains');
+map.addLayer(slopecol, visabyss, 'Continental Slopes');
+map.addLayer(sub, {palette:['orange']}, 'Canyons');
+map.addLayer(eez_border, {
   color: '000000',
   fillColor: '000000',
   width: 1
 }, 'EEZ');
+map.addLayer(countries.style({
+  color: '#999999',
+  width: 0.5,
+  fillColor: '000000'
+}));
+map.setCenter(134, -28, 4);
+
+ui.root.clear();
+ui.root.add(map);
+
+// Checkboxes
+var checkbox = ui.Checkbox({
+  label: 'Show Marine Protected Areas',
+  value: true
+});
+
+checkbox.onChange(function(checked) {
+  map.layers().get(2).setShown(checked);
+});
+
+panel.add(checkbox);
+
+// Dropdown menu
+var dropdown = ui.Select({
+  items: ['Slope', 'Depth', 'Protected Areas'],
+  placeholder: 'Choose layer'
+});
+
+panel.add(dropdown);
