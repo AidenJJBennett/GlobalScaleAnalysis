@@ -31,7 +31,13 @@ print(abyss);
 var visabyss = {
   min: -6000,
   max: -3000,
-  palette: ['#2171b5', '#08519c', '#084594', '#08306b', '#041c4a']
+  palette: [
+  '#1d5fa2',
+  '#144c88',
+  '#0d3b66',
+  '#08294d',
+  '#041c38'
+]
 };
 var abysscol = bedrock.updateMask(
   bedrock.gt(-6000).and(bedrock.lt(-3000))
@@ -45,7 +51,13 @@ print(slope);
 var visslope = {
   min: -3000,
   max: -250,
-  palette: ['#deebf7', '#c6dbef', '#9ecae1', '#6baed6', '#3182bd']
+  palette: [
+  '#dbeef7',
+  '#b8d8ec',
+  '#87bdd8',
+  '#539ecd',
+  '#2b7bba'
+]
 };
 var slopecol = bedrock.updateMask(
   bedrock.gt(-3000).and(bedrock.lt(-250))
