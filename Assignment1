@@ -239,7 +239,7 @@ var shelfLegend = ui.Thumbnail({
     format: 'png',
     min: 0,
     max: 1,
-    palette: visShelf.palette
+    palette: visslope.palette
   },
   style: {
     stretch: 'horizontal',
@@ -278,7 +278,7 @@ var abyssLegend = ui.Thumbnail({
     format: 'png',
     min: 0,
     max: 1,
-    palette: visAbyss.palette
+    palette: visabyss.palette
   },
   style: {
     stretch: 'horizontal',
