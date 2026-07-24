@@ -221,37 +221,81 @@ panel.add(ui.Label('Legend', {
 
 addLegend('Hadal Trenches', 'red');
 addLegend('Submarine Canyons', 'orange');
-addLegend('Abyssal Plains', '#440154');
-addLegend('Continental Slopes', '#081d58');
 
-// Gradient Legend
-var legend = ui.Thumbnail({
+// Continental Slope Legend
+panel.add(ui.Label({
+  value: 'Continental Slope (250–3000 m)',
+  style: {
+    fontWeight: 'bold',
+    margin: '12px 0 4px 0'
+  }
+}));
+
+var shelfLegend = ui.Thumbnail({
   image: ee.Image.pixelLonLat().select(0),
   params: {
-    bbox: [0,0,1,0.1],
+    bbox: [0, 0, 1, 0.1],
     dimensions: '250x20',
     format: 'png',
     min: 0,
     max: 1,
-    palette: visabyss.palette
+    palette: visShelf.palette
   },
   style: {
     stretch: 'horizontal',
-    margin: '0px 8px'
+    margin: '0 8px'
   }
 });
 
-panel.add(ui.Label('Bathymetry'));
-panel.add(legend);
+panel.add(shelfLegend);
 
-var labels = ui.Panel({
+var shelfLabels = ui.Panel({
   layout: ui.Panel.Layout.flow('horizontal')
 });
 
-labels.add(ui.Label('-6000 m'));
-labels.add(ui.Label({
-  value:'0 m',
-  style:{margin:'0 0 0 165px'}
+shelfLabels.add(ui.Label('250 m'));
+shelfLabels.add(ui.Label({
+  value: '3000 m',
+  style: {margin: '0 0 0 165px'}
 }));
 
-panel.add(labels);
+panel.add(shelfLabels);
+
+// Abyssal Plain Legend
+panel.add(ui.Label({
+  value: 'Abyssal Plain (3000–6000 m)',
+  style: {
+    fontWeight: 'bold',
+    margin: '12px 0 4px 0'
+  }
+}));
+
+var abyssLegend = ui.Thumbnail({
+  image: ee.Image.pixelLonLat().select(0),
+  params: {
+    bbox: [0, 0, 1, 0.1],
+    dimensions: '250x20',
+    format: 'png',
+    min: 0,
+    max: 1,
+    palette: visAbyss.palette
+  },
+  style: {
+    stretch: 'horizontal',
+    margin: '0 8px'
+  }
+});
+
+panel.add(abyssLegend);
+
+var abyssLabels = ui.Panel({
+  layout: ui.Panel.Layout.flow('horizontal')
+});
+
+abyssLabels.add(ui.Label('3000 m'));
+abyssLabels.add(ui.Label({
+  value: '6000 m',
+  style: {margin: '0 0 0 160px'}
+}));
+
+panel.add(abyssLabels);
