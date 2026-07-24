@@ -212,7 +212,6 @@ addCheckbox(hadalMap, 'Hadal Trenches');
 addCheckbox(abyssMap, 'Abyssal Plains');
 addCheckbox(slopeMap, 'Continental Slopes');
 addCheckbox(subMap, 'Submarine Canyons');
-addCheckbox(eezMap, 'EEZs');
 addCheckbox(riversMap, 'Rivers');
 
 // Legend
