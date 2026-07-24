@@ -183,7 +183,10 @@ map.layers().add(slopeMap);
 map.layers().add(subMap);
 map.layers().add(countriesMap);
 map.layers().add(riversMap);
-map.layers().add(eezMap)
+map.addLayer(eez_border, {
+  color: '000000',
+  width: 1
+}, 'EEZ');
 
 // Checkboxes
 function addCheckbox(layer, name){
