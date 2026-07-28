@@ -1,6 +1,7 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
 var imageCollection = ee.ImageCollection("CIESIN/GPWv411/GPW_Population_Count"),
-    imageCollection2 = ee.ImageCollection("NOAA/DMSP-OLS/NIGHTTIME_LIGHTS");
+    imageCollection2 = ee.ImageCollection("NOAA/DMSP-OLS/NIGHTTIME_LIGHTS"),
+    table = ee.FeatureCollection("RESOLVE/ECOREGIONS/2017");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 // Day 3 - Nightlights in Coastal Ecoregions
 // This workshop covers the first steps of 'problem-based' analyses, where we will be working to explore new functionality within Earth Engine.
@@ -70,10 +71,14 @@ var nighttimeLightVis = {
 Map.addLayer(nl_2000, nighttimeLightVis, 'Nighttime Lights 2000');
 Map.addLayer(nl_2013, nighttimeLightVis, 'Nighttime Lights 2013');
 
-// 
+// Grids and coastline
+var grids = ee.FeatureCollection("users/murrnick/mb5370/worldgrid_2deg");
+Map.addLayer(grids, {color: 'green'}, 'grids');
+print(grids);
 
+var coast = ee.FeatureCollection('projects/UQ_intertidal/dataMasks/naturalEarthCoastline_v1');
+Map.addLayer(coast, {color:'yellow'}, 'coast');
+print(coast)
 
-
-
-
-
+// Select only coastal grids
+var coastgrid = 
