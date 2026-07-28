@@ -45,6 +45,34 @@ var nl_2013 = ee.Image ('NOAA/DMSP-OLS/NIGHTTIME_LIGHTS/F182013');
 print(nl_2000);
 print(nl_2013);
 
+// Rename bands for easier usage
+var nl_2000 = ee.Image ('NOAA/DMSP-OLS/NIGHTTIME_LIGHTS/F142000').select(['avg_vis'], ['nightlight']);
+var nl_2013 = ee.Image ('NOAA/DMSP-OLS/NIGHTTIME_LIGHTS/F182013').select(['avg_vis'], ['nightlight']);
+print ('nightlight 2000 processed', nl_2000);
+
+// Palatte for map
+var nighttimeLightVis = {
+  'max': 50.0,
+  'palette': [
+  '#000000',
+  '#0d0887',
+  '#5b02a3',
+  '#9c179e',
+  '#cc4778',
+  '#ed7953',
+  '#fdb42f',
+  '#fcffa4'
+    ],
+    'min': 0.0
+};
+
+// Add to the map
+Map.addLayer(nl_2000, nighttimeLightVis, 'Nighttime Lights 2000');
+Map.addLayer(nl_2013, nighttimeLightVis, 'Nighttime Lights 2013');
+
+//
+
+
 
 
 
