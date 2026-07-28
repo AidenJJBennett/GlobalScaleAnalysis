@@ -70,7 +70,7 @@ var nighttimeLightVis = {
 Map.addLayer(nl_2000, nighttimeLightVis, 'Nighttime Lights 2000');
 Map.addLayer(nl_2013, nighttimeLightVis, 'Nighttime Lights 2013');
 
-//
+// 
 
 
 
