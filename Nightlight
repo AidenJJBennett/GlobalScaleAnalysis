@@ -1,0 +1,35 @@
+/**** Start of imports. If edited, may not auto-convert in the playground. ****/
+var imageCollection = ee.ImageCollection("CIESIN/GPWv411/GPW_Population_Count");
+/***** End of imports. If edited, may not auto-convert in the playground. *****/
+// Day 3 - Nightlights in Coastal Ecoregions
+// This workshop covers the first steps of 'problem-based' analyses, where we will be working to explore new functionality within Earth Engine.
+// Specificially, we will be looking at how global coastlines have changed in the first 15 years of the 21st century from human activity.
+// Earth Engine is a great tool for working on global scale problems, as the program can easily handle global data.
+
+// To solve the problem, we will be combining information on population count/growth with satellite mapping of night light maps to track the expansion of development.
+
+// Load the data
+var population = ee.ImageCollection("CIESIN/GPWv411/GPW_Population_Count")
+print (population)
+
+// Specify start and end years
+var population_2000 = ee.Image('CIESIN/GPWv411/GPW_Population_Count/gpw_v4_population_count_rev11_2000_30_sec')
+var population_2015 = ee.Image('CIESIN/GPWv411/GPW_Population_Count/gpw_v4_population_count_rev11_2015_30_sec')
+print (population_2000)
+print (population_2015)
+
+// Visualize the data
+
+
+
+
+
+
+
+
+
+
+
+
+
+
