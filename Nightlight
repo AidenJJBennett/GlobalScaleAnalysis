@@ -1,5 +1,6 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
-var imageCollection = ee.ImageCollection("CIESIN/GPWv411/GPW_Population_Count");
+var imageCollection = ee.ImageCollection("CIESIN/GPWv411/GPW_Population_Count"),
+    imageCollection2 = ee.ImageCollection("NOAA/DMSP-OLS/NIGHTTIME_LIGHTS");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 // Day 3 - Nightlights in Coastal Ecoregions
 // This workshop covers the first steps of 'problem-based' analyses, where we will be working to explore new functionality within Earth Engine.
@@ -35,12 +36,14 @@ Map.addLayer(population_2000, population_vis, 'population_count_2000');
 Map.addLayer(population_2015, population_vis, 'population_count_2015');
 
 // Import nightlight data
+var nl = ee.ImageCollection("NOAA/DMSP-OLS/NIGHTTIME_LIGHTS");
+print(nl)
 
-
-
-
-
-
+// Isolate target areas
+var nl_2000 = ee.Image ('NOAA/DMSP-OLS/NIGHTTIME_LIGHTS/F142000');
+var nl_2013 = ee.Image ('NOAA/DMSP-OLS/NIGHTTIME_LIGHTS/F182013');
+print(nl_2000);
+print(nl_2013);
 
 
 
