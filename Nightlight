@@ -4,17 +4,16 @@ var imageCollection = ee.ImageCollection("CIESIN/GPWv411/GPW_Population_Count"),
     table = ee.FeatureCollection("RESOLVE/ECOREGIONS/2017"),
     geometry = 
     /* color: #d63000 */
-    /* shown: false */
     /* displayProperties: [
       {
         "type": "rectangle"
       }
     ] */
     ee.Geometry.Polygon(
-        [[[118.14240621749711, 43.06006872564203],
+        [[[118.14240621749711, 46.24749967897203],
           [118.14240621749711, 24.99503247611018],
-          [141.34553121749713, 24.99503247611018],
-          [141.34553121749713, 43.06006872564203]]], null, false);
+          [146.9705312174971, 24.99503247611018],
+          [146.9705312174971, 46.24749967897203]]], null, false);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 // Day 3 - Nightlights in Coastal Ecoregions
 // This workshop covers the first steps of 'problem-based' analyses, where we will be working to explore new functionality within Earth Engine.
