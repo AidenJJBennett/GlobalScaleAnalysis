@@ -115,7 +115,7 @@ var nl_change = nl_2013
   .clip(coast_grids);
 Map.addLayer (nl_change, {palette:  ['red', 'black', 'lime'], min: -50, max: 50}, 'nl_change', true, 0.9);
 
-
+// Average change in both variables
 
 
 
