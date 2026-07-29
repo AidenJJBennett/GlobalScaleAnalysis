@@ -45,8 +45,8 @@ var population_vis = {
   ],
   'min': 0.0
 };
-Map.addLayer(population_2000, population_vis, 'population_count_2000');
-Map.addLayer(population_2015, population_vis, 'population_count_2015');
+Map.addLayer(population_2000, population_vis, 'population_count_2000', false);
+Map.addLayer(population_2015, population_vis, 'population_count_2015', false);
 
 // Import nightlight data
 var nl = ee.ImageCollection("NOAA/DMSP-OLS/NIGHTTIME_LIGHTS");
@@ -80,19 +80,19 @@ var nighttimeLightVis = {
 };
 
 // Add to the map
-Map.addLayer(nl_2000, nighttimeLightVis, 'Nighttime Lights 2000');
-Map.addLayer(nl_2013, nighttimeLightVis, 'Nighttime Lights 2013');
+Map.addLayer(nl_2000, nighttimeLightVis, 'Nighttime Lights 2000', false);
+Map.addLayer(nl_2013, nighttimeLightVis, 'Nighttime Lights 2013', false);
 
 // Grids and coastline
 var grids = ee.FeatureCollection("users/murrnick/mb5370/worldgrid_2deg");
-// Map.addLayer(grids, {color: 'green'}, 'grids');
+Map.addLayer(grids, {color: 'green'}, 'grids', false);
 
 var coast = ee.FeatureCollection('projects/UQ_intertidal/dataMasks/naturalEarthCoastline_v1');
-// Map.addLayer(coast, {color:'yellow'}, 'coast');
+Map.addLayer(coast, {color:'yellow'}, 'coast', false);
 
 // Select only coastal grids
 var coastgrid = grids.filterBounds(coast);
-Map.addLayer(coastgrid, {color: 'green'}, 'coast');
+Map.addLayer(coastgrid, {color: 'green'}, 'coast', false);
 
 //  Data is now properly loaded and filtered, so time to move on to the analysis
 
@@ -100,7 +100,22 @@ Map.addLayer(coastgrid, {color: 'green'}, 'coast');
 var coast_grids = grids
 .filter(ee.Filter.bounds(coast))
 .filter(ee.Filter.bounds(geometry)) // let's limit it for testing
-Map.addLayer(coast_grids, {color:'firebrick'}, 'coastal grids')
+Map.addLayer(coast_grids, {color:'firebrick'}, 'coastal grids', false)
 // Japan, Koreas and East China
+
+// Time to track how light pollution has changed, using pixel measurements
+// Population change
+var pop_change = population_2015
+  .subtract(population_2000)
+  .clip(coast_grids);
+Map.addLayer (pop_change, {palette:  ['red', 'black', 'lime'], min: -500, max: 500}, 'pop_change', true, 0.9);
+
+
+
+
+
+
+
+
 
 
