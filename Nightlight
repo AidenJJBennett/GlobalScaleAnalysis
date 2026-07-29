@@ -1,7 +1,19 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
 var imageCollection = ee.ImageCollection("CIESIN/GPWv411/GPW_Population_Count"),
     imageCollection2 = ee.ImageCollection("NOAA/DMSP-OLS/NIGHTTIME_LIGHTS"),
-    table = ee.FeatureCollection("RESOLVE/ECOREGIONS/2017");
+    table = ee.FeatureCollection("RESOLVE/ECOREGIONS/2017"),
+    geometry = 
+    /* color: #d63000 */
+    /* displayProperties: [
+      {
+        "type": "rectangle"
+      }
+    ] */
+    ee.Geometry.Polygon(
+        [[[118.14240621749711, 43.06006872564203],
+          [118.14240621749711, 24.99503247611018],
+          [141.34553121749713, 24.99503247611018],
+          [141.34553121749713, 43.06006872564203]]], null, false);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 // Day 3 - Nightlights in Coastal Ecoregions
 // This workshop covers the first steps of 'problem-based' analyses, where we will be working to explore new functionality within Earth Engine.
@@ -79,5 +91,14 @@ var coast = ee.FeatureCollection('projects/UQ_intertidal/dataMasks/naturalEarthC
 // Map.addLayer(coast, {color:'yellow'}, 'coast');
 
 // Select only coastal grids
-var coastgrid = grids.filterBounds(coast)
+var coastgrid = grids.filterBounds(coast);
 Map.addLayer(coastgrid, {color: 'green'}, 'coast');
+
+//  Data is now properly loaded and filtered, so time to move on to the analysis
+
+// Draw a grid on the map to select a starting area
+var coast_grids = grids
+.filter(ee.Filter.bounds(coast))
+.filter(ee.Filter.bounds(geometry)) // let's limit it for testing
+Map.addLayer(coast_grids, {color:'firebrick'}, 'coastal grids')
+
