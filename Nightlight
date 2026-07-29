@@ -115,8 +115,13 @@ var nl_change = nl_2013
   .clip(coast_grids);
 Map.addLayer (nl_change, {palette:  ['red', 'black', 'lime'], min: -50, max: 50}, 'nl_change', true, 0.9);
 
-// Average change in both variables
-
+// Average change in nightlights
+var nl_changePerEcoregion = nl_change.reduceRegions({
+  collection: coast_ecoregions, 
+  reducer: ee.Reducer.mean(), 
+  scale: 1000, // note computing at a larger scale for speed
+});
+print (nl_changePerEcoregion.first());
 
 
 
