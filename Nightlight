@@ -73,12 +73,11 @@ Map.addLayer(nl_2013, nighttimeLightVis, 'Nighttime Lights 2013');
 
 // Grids and coastline
 var grids = ee.FeatureCollection("users/murrnick/mb5370/worldgrid_2deg");
-Map.addLayer(grids, {color: 'green'}, 'grids');
-print(grids);
+// Map.addLayer(grids, {color: 'green'}, 'grids');
 
 var coast = ee.FeatureCollection('projects/UQ_intertidal/dataMasks/naturalEarthCoastline_v1');
-Map.addLayer(coast, {color:'yellow'}, 'coast');
-print(coast)
+// Map.addLayer(coast, {color:'yellow'}, 'coast');
 
 // Select only coastal grids
-var coastgrid = 
+var coastgrid = grids.filterBounds(coast)
+Map.addLayer(coastgrid, {color: 'green'}, 'coast');
