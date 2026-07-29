@@ -4,6 +4,7 @@ var imageCollection = ee.ImageCollection("CIESIN/GPWv411/GPW_Population_Count"),
     table = ee.FeatureCollection("RESOLVE/ECOREGIONS/2017"),
     geometry = 
     /* color: #d63000 */
+    /* shown: false */
     /* displayProperties: [
       {
         "type": "rectangle"
@@ -94,35 +95,55 @@ Map.addLayer(coast, {color:'yellow'}, 'coast', false);
 var coastgrid = grids.filterBounds(coast);
 Map.addLayer(coastgrid, {color: 'green'}, 'coast', false);
 
-//  Data is now properly loaded and filtered, so time to move on to the analysis
+// Data is now properly loaded and filtered, so time to move on to the analysis
 
 // Draw a grid on the map to select a starting area
-var coast_grids = grids
-.filter(ee.Filter.bounds(coast))
-.filter(ee.Filter.bounds(geometry)) // let's limit it for testing
-Map.addLayer(coast_grids, {color:'firebrick'}, 'coastal grids', false)
+// var coast_grids = grids
+// .filter(ee.Filter.bounds(coast))
+// .filter(ee.Filter.bounds(geometry)) 
+// Map.addLayer(coast_grids, {color:'firebrick'}, 'coastal grids', false)
 // Japan, Koreas and East China
 
 // Time to track how light pollution has changed, using pixel measurements
 // Population change
 var pop_change = population_2015
   .subtract(population_2000)
-  .clip(coast_grids);
+  .clip(coastgrid);
 Map.addLayer (pop_change, {palette:  ['red', 'black', 'lime'], min: -500, max: 500}, 'pop_change', true, 0.9);
 
 var nl_change = nl_2013
   .subtract(nl_2000)
-  .clip(coast_grids);
+  .clip(coastgrid);
 Map.addLayer (nl_change, {palette:  ['red', 'black', 'lime'], min: -50, max: 50}, 'nl_change', true, 0.9);
 
 // Average change in nightlights
-var nl_changePerEcoregion = nl_change.reduceRegions({
-  collection: coast_ecoregions, 
+var nl_changePerGrid = nl_change.reduceRegions({
+  collection: coastgrid, 
   reducer: ee.Reducer.mean(), 
-  scale: 1000, // note computing at a larger scale for speed
+  scale: 1000,
 });
-print (nl_changePerEcoregion.first());
+print(nl_changePerGrid.first());
 
+// Average change in population
+var pop_changePerGrid = pop_change.reduceRegions({
+  collection: coastgrid, 
+  reducer: ee.Reducer.mean(), 
+  scale: 1000,
+});
+print(pop_changePerGrid.first());
+
+// Export the data to the computer
+Export.table.toAsset({
+  collection: pop_changePerGrid, //
+  description: 'export_pop_toAsset',
+  assetId:'pop_changePerGrid'
+});
+
+Export.table.toAsset({
+  collection: nl_changePerGrid, //
+  description: 'export_nl_toAsset',
+  assetId:'nl_changePerGrid'
+});
 
 
 
