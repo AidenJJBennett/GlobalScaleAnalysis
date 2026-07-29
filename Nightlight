@@ -109,12 +109,12 @@ Map.addLayer(coastgrid, {color: 'green'}, 'coast', false);
 var pop_change = population_2015
   .subtract(population_2000)
   .clip(coastgrid);
-Map.addLayer (pop_change, {palette:  ['red', 'black', 'lime'], min: -500, max: 500}, 'pop_change', true, 0.9);
+Map.addLayer (pop_change, {palette:  ['red', 'black', 'lime'], min: -500, max: 500}, 'pop_change', false, 0.9);
 
 var nl_change = nl_2013
   .subtract(nl_2000)
   .clip(coastgrid);
-Map.addLayer (nl_change, {palette:  ['red', 'black', 'lime'], min: -50, max: 50}, 'nl_change', true, 0.9);
+Map.addLayer (nl_change, {palette:  ['red', 'black', 'lime'], min: -50, max: 50}, 'nl_change', false, 0.9);
 
 // Average change in nightlights
 var nl_changePerGrid = nl_change.reduceRegions({
@@ -145,7 +145,34 @@ Export.table.toAsset({
   assetId:'nl_changePerGrid'
 });
 
+// If data doesnt run, use pre-run data 
+var nl_change = ee.FeatureCollection("projects/jcu-teaching/assets/nl_changePerEcoregion");
+var pop_change = ee.FeatureCollection("projects/jcu-teaching/assets/pop_changePerEcoregion");
 
+// Add map layers
+Map.addLayer(nl_change, false);
+Map.addLayer(pop_change, false);
+print(nl_change.first());
+print(pop_change.first());
 
+// Visualize population change
+var empty = ee.Image().byte()
+var palette = ['green','yellow', 'orange', 'red'];
+var popChangePerEcoregion = empty.paint({
+  featureCollection: pop_change,
+  color:'mean'
+})
 
+Map.addLayer(popChangePerEcoregion, {max:112, palette: palette}, 'popChange_result')
 
+// Visualize nightlight change
+var empty = ee.Image().byte()
+var palette = ['green','yellow', 'orange', 'red'];
+var nlChangePerEcoregion = empty.paint({
+  featureCollection: nl_change,
+  color:'mean'
+})
+
+Map.addLayer(nlChangePerEcoregion, {max:10, palette: palette}, 'nlChange_result')
+
+// Change in nightlight and population are now layered on top of eachother
