@@ -101,4 +101,6 @@ var coast_grids = grids
 .filter(ee.Filter.bounds(coast))
 .filter(ee.Filter.bounds(geometry)) // let's limit it for testing
 Map.addLayer(coast_grids, {color:'firebrick'}, 'coastal grids')
+// Japan, Koreas and East China
+
 
